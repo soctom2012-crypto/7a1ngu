@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Luyện tập hùng biện & tranh biện với AI - Phát triển kỹ năng thuyết trình, tư duy phản biện">
+    <meta name="theme-color" content="#6366f1">
+    <title>Quanda Style | Hùng Biện 360 - Luyện nói cùng AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* Quanda style gradient accents */
+        .quanda-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Header style like Quanda */
+        .header-quanda {
+            background: white;
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(99,102,241,0.1);
+        }
+
+        .logo-area h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-area p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .stats-pill {
+            display: flex;
+            gap: 1rem;
+            background: #f1f5f9;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+        }
+
+        .stats-pill span {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+
+        .stats-pill i {
+            margin-right: 6px;
+            color: #6366f1;
+        }
+
+        /* Grid layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Card hiện đại */
+        .card-modern {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            border: 1px solid #eef2ff;
+        }
+
+        .card-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+        }
+
+        .section-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            background: #eef2ff;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topic-card {
+            background: #fefce8;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            border-left: 4px solid #f97316;
+        }
+
+        .stance-group {
+            display: flex;
+            gap: 0.8rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stance-btn {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stance-btn.pro-active {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: white;
+        }
+
+        .stance-btn.con-active {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: white;
+        }
+
+        .stance-btn:not(.pro-active):not(.con-active):hover {
+            background: #f1f5f9;
+        }
+
+        .ai-feedback {
+            background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%);
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 0.85rem;
+            color: #1e3a8a;
+            border-left: 3px solid #6366f1;
+            margin-top: 0.8rem;
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            padding: 0.9rem;
+            font-family: 'Inter', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            background: #fefefe;
+            transition: all 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+        }
+
+        /* Video section */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .video-card {
+            background: #f1f5f9;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #0f172a;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            padding: 0.8rem 1rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            background: white;
+            border-top: 1px solid #eef2ff;
+        }
+
+        /* Action Plan */
+        .action-plan {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .action-plan .section-title {
+            color: white;
+        }
+
+        .plan-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .step-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .step-item i {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Gamification Grid */
+        .gamification-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+        }
+
+        .star-calendar {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            margin: 1.2rem 0;
+        }
+
+        .star-day {
+            background: #f1f5f9;
+            border-radius: 12px;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .star-day.active {
+            background: #fbbf24;
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(251,191,36,0.3);
+        }
+
+        .btn-checkin {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin: 0.5rem 0;
+        }
+
+        .notification-area {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            width: 0%;
+            height: 8px;
+            border-radius: 20px;
+        }
+
+        .level-badge {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: #f1f5f9;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2, .gamification-grid, .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1rem;
+            }
+            body {
+                padding: 0.5rem;
+            }
+        }
+
+        .reset-link {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            cursor: pointer;
+            text-align: right;
+            margin-top: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header Quanda Style -->
+    <div class="header-quanda">
+        <div class="logo-area">
+            <h1><i class="fas fa-microphone-alt"></i> Hùng Biện 360</h1>
+            <p>AI đồng hành · Rèn luyện phản biện đỉnh cao</p>
+        </div>
+        <div class="stats-pill">
+            <span><i class="fas fa-calendar-check"></i> <span id="statCheckins">0</span> ngày</span>
+            <span><i class="fas fa-file-alt"></i> <span id="statPostsMini">0</span> bài</span>
+            <span><i class="fas fa-clock"></i> <span id="statHoursMini">0.0</span> giờ</span>
+        </div>
+    </div>
+
+    <!-- 2 nhóm tranh biện chính - Quanda style -->
+    <div class="grid-2">
+        <!-- Công nghệ AI -->
+        <div class="card-modern">
+            <div class="section-badge"><i class="fas fa-robot"></i> Chủ đề tranh luận</div>
+            <div class="section-title">🤖 AI: Tiến bộ hay Phụ thuộc?</div>
+            <div class="topic-card">
+                <div style="font-weight: 700; margin-bottom: 0.5rem;"><i class="fas fa-balance-scale"></i> Quan điểm của bạn</div>
+                <div class="stance-group" id="techStanceGroup">
+                    <button class="stance-btn" data-tech="pro"><i class="fas fa-rocket"></i> Tiến bộ vượt trội</button>
+                    <button class="stance-btn" data-tech="con"><i class="fas fa-chain-broken"></i> Gia tăng phụ thuộc</button>
+                </div>
+                <div id="techFeedback" class="ai-feedback">
+                    <i class="fas fa-lightbulb"></i> Chọn quan điểm để AI hỗ trợ lập luận chuyên sâu.
+                </div>
+            </div>
+            <div>
+                <label style="font-weight: 600; font-size: 0.85rem;"><i class="fas fa-pen-fancy"></i> Luận điểm của bạn</label>
+                <textarea id="techSpeech" rows="2" placeholder="VD: AI tự động hóa giúp con người tập trung vào sáng tạo, nâng cao chất lượng cuộc sống..."></textarea>
+                <button id="submitTech" class="btn-primary"><i class="fas fa-paper-plane"></i> Gửi & Nhận phản hồi AI</button>
+            </div>
+        </div>
+
+        <!-- Kỹ năng Thành công -->
+        <div class="card-modern">
+            <div class="section-badge"><i class="fas fa-trophy"></i> Chủ đề tranh biện</div>
+            <div class="section-title">🏆 Thành công: Nỗ lực hay May mắn?</div>
+            <div class="topic-card">
+                <div style="font-weight: 700; margin-bottom: 0.5rem;"><i class="fas fa-chart-line"></i> Lập trường</div>
+                <div class="stance-group" id="skillStanceGroup">
+                    <button class="stance-btn" data-skill="pro"><i class="fas fa-dumbbell"></i> Nỗ lực quyết định</button>
+                    <button class="stance-btn" data-skill="con"><i class="fas fa-clover"></i> May mắn là chính</button>
+                </div>
+                <div id="skillFeedback" class="ai-feedback">
+                    <i class="fas fa-star"></i> Chọn góc nhìn, AI sẽ giúp bạn xây dựng luận cứ sắc bén.
+                </div>
+            </div>
+            <div>
+                <label style="font-weight: 600; font-size: 0.85rem;"><i class="fas fa-comment-dots"></i> Bài tranh biện của bạn</label>
+                <textarea id="skillSpeech" rows="2" placeholder="VD: Thành công đến từ nỗ lực bền bỉ, nhưng cũng cần may mắn đúng thời điểm..."></textarea>
+                <button id="submitSkill" class="btn-primary"><i class="fas fa-gem"></i> Gửi & Cải thiện kỹ năng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Thư viện - sử dụng video ổn định từ Youtube chính thức -->
+    <div class="card-modern" style="margin-bottom: 1.8rem;">
+        <div class="section-badge"><i class="fas fa-video"></i> Watch & Learn</div>
+        <div class="section-title">📺 Thư viện kỹ năng thuyết trình</div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/ZZZzzz?si=demo" srcdoc="
+                        <style>*{margin:0;padding:0}body{display:flex;align-items:center;justify-content:center;background:#0f172a;color:white;font-family:sans-serif;height:100%}</style>
+                        <div style='text-align:center'><i style='font-size:48px'>🎥</i><br/>Giao tiếp bằng mắt<br/><span style='font-size:12px'>youtube.com/watch?v=Z4zP9ca8iVc</span></div>
+                    " frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption"><i class="fas fa-eye"></i> Bí quyết Eye Contact - Kết nối khán giả</div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/ks_Gz2Kv_yU?rel=0" title="Body Language" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption"><i class="fas fa-people-arrows"></i> Ngôn ngữ cơ thể - Làm chủ sân khấu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Plan -->
+    <div class="action-plan">
+        <div class="section-title"><i class="fas fa-map-signs"></i> Lộ trình thực hành (Action Plan)</div>
+        <div class="plan-steps">
+            <div class="step-item"><i class="fas fa-chalkboard-user"></i> Thuyết trình lớp<br><span style="font-size:0.7rem;">Mỗi tuần 1 chủ đề</span></div>
+            <div class="step-item"><i class="fas fa-comments"></i> Thi tranh biện<br><span style="font-size:0.7rem;">Câu lạc bộ hùng biện</span></div>
+            <div class="step-item"><i class="fas fa-chalkboard"></i> Dạy lại cho người khác<br><span style="font-size:0.7rem;">Phương pháp học hiệu quả nhất</span></div>
+        </div>
+    </div>
+
+    <!-- Gamification: Lịch điểm danh + Bảng thành tích -->
+    <div class="gamification-grid">
+        <div class="calendar-card">
+            <h3><i class="fas fa-calendar-alt"></i> Thử thách 30 ngày vàng</h3>
+            <p style="font-size: 0.75rem; color: #475569;">Mỗi ngày điểm danh nhận sao ⭐ + tăng giờ luyện</p>
+            <div id="starCalendar" class="star-calendar"></div>
+            <button id="checkinBtn" class="btn-checkin"><i class="fas fa-check-circle"></i> Điểm danh hôm nay</button>
+            <div id="smartNotification" class="notification-area">
+                <i class="fas fa-bell"></i> Chưa có hoạt động hôm nay. Hãy bắt đầu!
+            </div>
+        </div>
+        <div class="achievement-card">
+            <h3><i class="fas fa-medal"></i> Thành tích & Cấp độ</h3>
+            <div class="stat-row"><span><i class="fas fa-upload"></i> Bài đã gửi AI</span><strong id="totalPosts">0</strong></div>
+            <div class="stat-row"><span><i class="fas fa-microphone"></i> Giờ luyện nói</span><strong id="totalHours">0.0</strong></div>
+            <div class="stat-row"><span><i class="fas fa-fire"></i> Chuỗi điểm danh</span><strong id="streakCount">0</strong></div>
+            <div class="progress-bar"><div id="rankProgressFill" class="progress-fill" style="width:0%"></div></div>
+            <div id="levelDisplay" class="level-badge"><i class="fas fa-seedling"></i> Tân binh hùng biện</div>
+            <div class="reset-link" id="resetDataBtn"><i class="fas fa-undo-alt"></i> Đặt lại dữ liệu</div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-brain"></i> AI đồng hành cùng bạn mỗi ngày — Giọng nói tự tin, tư duy sắc bén.
+    </footer>
+</div>
+
+<script>
+    // ======================== STATE & STORAGE ========================
+    let checkinDays = JSON.parse(localStorage.getItem("quanda_checkins")) || Array(30).fill(false);
+    let totalPosts = parseInt(localStorage.getItem("quanda_posts")) || 0;
+    let totalHours = parseFloat(localStorage.getItem("quanda_hours")) || 0.0;
+    let techStance = localStorage.getItem("quanda_tech_stance") || null;
+    let skillStance = localStorage.getItem("quanda_skill_stance") || null;
+
+    // Helper: Lưu tất cả
+    function persistAll() {
+        localStorage.setItem("quanda_checkins", JSON.stringify(checkinDays));
+        localStorage.setItem("quanda_posts", totalPosts);
+        localStorage.setItem("quanda_hours", totalHours);
+        if(techStance) localStorage.setItem("quanda_tech_stance", techStance);
+        else localStorage.removeItem("quanda_tech_stance");
+        if(skillStance) localStorage.setItem("quanda_skill_stance", skillStance);
+        else localStorage.removeItem("quanda_skill_stance");
+    }
+
+    // Cập nhật toàn bộ UI
+    function refreshUI() {
+        const checkedCount = checkinDays.filter(v=>v===true).length;
+        document.getElementById("statCheckins").innerText = checkedCount;
+        document.getElementById("statPostsMini").innerText = totalPosts;
+        document.getElementById("statHoursMini").innerText = totalHours.toFixed(1);
+        document.getElementById("totalPosts").innerText = totalPosts;
+        document.getElementById("totalHours").innerText = totalHours.toFixed(1);
+        
+        // Tính streak (từ hôm nay lùi dần)
+        const todayIdx = new Date().getDate() % 30;
+        let streak = 0;
+        for(let i=todayIdx; i>=0; i--) {
+            if(checkinDays[i]) streak++;
+            else break;
+        }
+        document.getElementById("streakCount").innerText = streak;
+        
+        // Progress & level
+        let percent = Math.min(100, (totalHours / 20) * 100);
+        document.getElementById("rankProgressFill").style.width = percent + "%";
+        let level = "";
+        if(totalHours < 2) level = "🌱 Tân binh hùng biện";
+        else if(totalHours < 5) level = "🗣️ Người tập sự";
+        else if(totalHours < 10) level = "🎙️ Diễn giả tiềm năng";
+        else if(totalHours < 16) level = "🔥 Chuyên gia thuyết phục";
+        else level = "🏆 Bậc thầy hùng biện";
+        document.getElementById("levelDisplay").innerHTML = `<i class="fas fa-chart-line"></i> ${level}`;
+        
+        renderCalendar();
+        syncStanceButtons();
+        persistAll();
+    }
+
+    // Render lịch sao
+    function renderCalendar() {
+        const container = document.getElementById("starCalendar");
+        container.innerHTML = "";
+        for(let i=0; i<30; i++) {
+            const dayDiv = document.createElement("div");
+            dayDiv.classList.add("star-day");
+            if(checkinDays[i]) {
+                dayDiv.classList.add("active");
+                dayDiv.innerHTML = `⭐${i+1}`;
+            } else {
+                dayDiv.innerHTML = `${i+1}`;
+            }
+            dayDiv.addEventListener("click", (function(idx){ return function(){
+                if(checkinDays[idx]) alert(`✅ Ngày ${idx+1}: Đã luyện tập, giỏi lắm!`);
+                else alert(`📅 Ngày ${idx+1}: Hãy nhấn "Điểm danh hôm nay" để tích sao.`);
+            }; })(i));
+            container.appendChild(dayDiv);
+        }
+    }
+
+    // Đồng bộ nút stance
+    function syncStanceButtons() {
+        document.querySelectorAll("[data-tech]").forEach(btn => {
+            btn.classList.remove("pro-active", "con-active");
+            const val = btn.getAttribute("data-tech");
+            if(techStance === val) {
+                btn.classList.add(val === "pro" ? "pro-active" : "con-active");
+            }
+        });
+        document.querySelectorAll("[data-skill]").forEach(btn => {
+            btn.classList.remove("pro-active", "con-active");
+            const val = btn.getAttribute("data-skill");
+            if(skillStance === val) {
+                btn.classList.add(val === "pro" ? "pro-active" : "con-active");
+            }
+        });
+    }
+
+    // Thêm activity (gửi bài)
+    function addActivity() {
+        totalPosts++;
+        totalHours += 0.2;
+        refreshUI();
+        // Thông báo động
+        const notifDiv = document.getElementById("smartNotification");
+        notifDiv.innerHTML = `<i class="fas fa-chart-simple"></i> 🎉 Bạn vừa hoàn thành bài luyện! +0.2 giờ, tổng ${totalHours.toFixed(1)} giờ.`;
+        setTimeout(() => {
+            if(document.getElementById("smartNotification")) {
+                if(checkinDays[new Date().getDate() % 30]) 
+                    notifDiv.innerHTML = `<i class="fas fa-fire"></i> Sự chăm chỉ của bạn đang tạo nên khác biệt!`;
+                else notifDiv.innerHTML = `<i class="fas fa-bell"></i> Đừng quên điểm danh mỗi ngày để nhận sao.`;
+            }
+        }, 2500);
+    }
+
+    // AI Feedback functions
+    function getTechAI(side, text) {
+        if(side === "pro") {
+            return `🤖 Góc nhìn TIẾN BỘ: "${text.substring(0,100)}..." — AI là công cụ đột phá giúp con người mở rộng tri thức, tự động hóa, chữa bệnh. Hãy bổ sung dẫn chứng: AI trong giáo dục cá nhân hóa, giải phóng sức lao động. Lập luận của bạn đang đi đúng hướng! 🚀`;
+        } else {
+            return `⚠️ Góc nhìn PHỤ THUỘC: "${text.substring(0,100)}..." — Lạm dụng AI có thể làm suy giảm tư duy phản biện. Hãy đưa ra ranh giới: sử dụng AI như trợ lý, không để thay thế quyết định con người. Luận điểm mạnh mẽ! 👍`;
+        }
+    }
+    
+    function getSkillAI(side, text) {
+        if(side === "pro") {
+            return `💪 NỖ LỰC QUYẾT ĐỊNH: "${text.substring(0,100)}..." — Kiên trì, rèn luyện liên tục là nền tảng. Dẫn chứng: những người thành công nhờ thói quen kỷ luật. Hãy nhấn mạnh nỗ lực biến may mắn thành cơ hội. Rất tốt! 🎯`;
+        } else {
+            return `🍀 MAY MẮN LÀ CHÍNH: "${text.substring(0,100)}..." — Sinh ra trong gia đình thuận lợi, đúng thời điểm, mạng lưới quan hệ… là yếu tố then chốt. Bạn nên thêm lập luận: nỗ lực chỉ có ý nghĩa khi có cơ hội. Sắc bén! ✨`;
+        }
+    }
+
+    // Event listeners stance
+    document.querySelectorAll("[data-tech]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            techStance = btn.getAttribute("data-tech");
+            persistAll();
+            syncStanceButtons();
+            const msg = techStance === "pro" ? "✅ Bạn chọn: AI giúp con người tiến bộ. Hãy viết luận điểm!" : "⚠️ Bạn chọn: AI gây phụ thuộc. Xây dựng lập luận ngay!";
+            document.getElementById("techFeedback").innerHTML = `<i class="fas fa-comment-dots"></i> ${msg}`;
+        });
+    });
+    
+    document.querySelectorAll("[data-skill]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            skillStance = btn.getAttribute("data-skill");
+            persistAll();
+            syncStanceButtons();
+            const msg = skillStance === "pro" ? "💪 Bạn chọn: Nỗ lực tạo nên thành công!" : "🍀 Bạn chọn: May mắn đóng vai trò quyết định!";
+            document.getElementById("skillFeedback").innerHTML = `<i class="fas fa-star"></i> ${msg}`;
+        });
+    });
+
+    // Submit handlers
+    document.getElementById("submitTech").addEventListener("click", () => {
+        if(!techStance) { alert("Vui lòng chọn quan điểm (Tiến bộ / Phụ thuộc) trước!"); return; }
+        const txt = document.getElementById("techSpeech").value;
+        if(!txt.trim()) { alert("Hãy nhập luận điểm của bạn về AI."); return; }
+        const feedback = getTechAI(techStance, txt);
+        document.getElementById("techFeedback").innerHTML = `<i class="fas fa-robot"></i> ${feedback}`;
+        addActivity();
+    });
+    
+    document.getElementById("submitSkill").addEventListener("click", () => {
+        if(!skillStance) { alert("Hãy chọn lập trường Nỗ lực hoặc May mắn!"); return; }
+        const txt = document.getElementById("skillSpeech").value;
+        if(!txt.trim()) { alert("Hãy viết bài tranh biện của bạn."); return; }
+        const feedback = getSkillAI(skillStance, txt);
+        document.getElementById("skillFeedback").innerHTML = `<i class="fas fa-chalkboard-user"></i> ${feedback}`;
+        addActivity();
+    });
+
+    // Điểm danh hàng ngày
+    document.getElementById("checkinBtn").addEventListener("click", () => {
+        const todayIdx = new Date().getDate() % 30;
+        if(checkinDays[todayIdx]) {
+            alert("Bạn đã điểm danh hôm nay rồi! Hãy thực hành thêm bài mới.");
+            return;
+        }
+        checkinDays[todayIdx] = true;
+        totalHours += 0.1;
+        refreshUI();
+        const praises = [
+            "🎉 Sự chăm chỉ của bạn đang tạo nên khác biệt!",
+            "🔥 Giọng nói của bạn giờ đây đã vững vàng hơn nhiều!",
+            "✨ Tiến bộ rõ rệt, hãy tiếp tục duy trì!"
+        ];
+        const randMsg = praises[Math.floor(Math.random() * praises.length)];
+        document.getElementById("smartNotification").innerHTML = `<i class="fas fa-crown"></i> ${randMsg}`;
+        setTimeout(() => {
+            if(document.getElementById("smartNotification"))
+                document.getElementById("smartNotification").innerHTML = `<i class="fas fa-calendar-check"></i> Đã điểm danh! +0.1 giờ luyện tập.`;
+        }, 2000);
+    });
+    
+    // Reset data
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+        if(confirm("⚠️ Đặt lại toàn bộ tiến trình? Mọi sao, bài gửi, giờ luyện sẽ mất.")) {
+            checkinDays = Array(30).fill(false);
+            totalPosts = 0;
+            totalHours = 0;
+            techStance = null;
+            skillStance = null;
+            refreshUI();
+            document.getElementById("techFeedback").innerHTML = `<i class="fas fa-lightbulb"></i> Chọn quan điểm để AI hỗ trợ lập luận chuyên sâu.`;
+            document.getElementById("skillFeedback").innerHTML = `<i class="fas fa-star"></i> Chọn góc nhìn, AI sẽ giúp bạn xây dựng luận cứ sắc bén.`;
+            document.getElementById("smartNotification").innerHTML = `<i class="fas fa-sync-alt"></i> Dữ liệu đã được làm mới. Bắt đầu hành trình!`;
+        }
+    });
+    
+    // Khởi tạo
